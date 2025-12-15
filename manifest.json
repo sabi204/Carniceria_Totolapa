@@ -1,0 +1,24 @@
+{ 
+"name": "Carnicería",
+"short_name": "Totolapa",
+"description":"Aplicación PWA de nuestra materia Aplicaciones web progresivas",
+"background_color": "#FFF",
+"theme_color":"#fB314E",
+"orientation":"portrait",
+"display":"standalone",
+"start_url":"./index.html?utm_source=web_app_manifest",
+"scope":"./",
+"lang":"es-MX",
+"icons": [
+{
+"src":"./img/logo.png",
+"sizes":"1024x1024",
+"type":"image/png"
+},
+{
+"src":"./img/slider.png",
+"sizes":"512x512",
+"type":"image/png"
+}
+]
+}

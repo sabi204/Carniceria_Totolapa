@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carnicería Totolapa</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+
+    <!-- CONFIGURACIÓN PWA -->
+    <meta name="theme-color" content="#FB314E">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="img/fav.png">
+    <link rel="manifest" href="manifest.json">
+    <!-- FIN PWA -->
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+    <div class="container">
+        <div id="logo"></div>
+        <div class="nombre">Sabino RA.</div>
+
+        <!-- BOTÓN MENÚ MÓVIL -->
+        <button id="btn-menu" aria-label="Abrir menú">☰</button>
+
+        <nav id="menu">
+            <ul>
+                <li><a href="#main-header">Inicio</a></li>
+                <li><a href="#servicios">Productos</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="form.html">Formulario</a></li>
+                <li><a href="#footer">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- SLIDER -->
+<section id="slider">
+    <div class="container">
+        <h2>Los mejores cortes de carne al mejor precio</h2>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+    <div class="container">
+        <h2 class="subheader">Nuestros Productos</h2>
+
+        <div class="servicio">
+            <img src="img/logo.png" alt="Ribeye">
+            <h3>Ribeye</h3>
+            <p>Corte jugoso y tierno, ideal para la parrilla.</p>
+        </div>
+
+        <div class="servicio">
+            <img src="img/slider.png" alt="Costilla de cerdo">
+            <h3>Costilla de Cerdo</h3>
+            <p>Sabor intenso y perfecto para barbacoas.</p>
+        </div>
+
+        <div class="servicio">
+            <img src="img/pechuga.png" alt="Pechuga de pollo">
+            <h3>Pechuga de Pollo</h3>
+            <p>Ligera y saludable, perfecta para tu día a día.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+    <div class="container">
+        <h2 class="subheader">Videos</h2>
+
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/YLzZro2Qq4s" allowfullscreen></iframe>
+            <p>Aprende a preparar un delicioso ribeye.</p>
+        </div>
+
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/3ODP6tPjqAs" allowfullscreen></iframe>
+            <p>Receta para costillas BBQ irresistibles.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="container">
+        <h2 class="subheader">Contacto</h2>
+        <p>Encuéntranos en nuestras redes sociales:</p>
+
+        <ul id="redes">
+            <li><a href="#"><img src="img/x.webp" alt="X"></a></li>
+            <li><a href="#"><img src="img/fb.webp" alt="Facebook"></a></li>
+            <li><a href="#"><img src="img/wa.webp" alt="WhatsApp"></a></li>
+        </ul>
+    </div>
+</footer>
+
+<!-- JS MENÚ MÓVIL -->
+<script>
+document.getElementById("btn-menu").addEventListener("click", function () {
+    document.getElementById("menu").classList.toggle("activo");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido - Carnicería</title>
+
+    <style>
+        body {
+            background: #f2e9e4;
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        #formulario {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left: 10px solid #b71c1c; /* rojo tipo carnicería */
+        }
+
+        .subheader {
+            text-align: center;
+            color: #b71c1c;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #5a4a42;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 2px solid #e0d5d1;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #b71c1c;
+            box-shadow: 0 0 4px rgba(183,28,28,0.4);
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"] {
+            background: #b71c1c;
+            color: #fff;
+        }
+
+        button[type="submit"]:hover {
+            background: #8b0000;
+        }
+
+        #limpiar {
+            background: #9e9e9e;
+            color: #fff;
+        }
+
+        #limpiar:hover {
+            background: #7e7e7e;
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- FORMULARIO -->
+<section id="formulario">
+    <h2 class="subheader">Haz tu pedido</h2>
+    <form id="pedidoForm">
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="telefono">Teléfono:</label>
+        <input type="tel" id="telefono" name="telefono" required>
+
+        <label for="producto">Producto:</label>
+        <select id="producto" name="producto" required>
+            <option value="Ribeye">Ribeye</option>
+            <option value="Costilla de Cerdo">Costilla de Cerdo</option>
+            <option value="Pechuga de Pollo">Pechuga de Pollo</option>
+        </select>
+
+        <label for="cantidad">Cantidad (kg):</label>
+        <input type="number" id="cantidad" name="cantidad" min="1" step="0.1" required>
+
+        <label for="comentarios">Comentarios:</label>
+        <textarea id="comentarios" name="comentarios" rows="4" placeholder="Especifica corte, preparación, etc."></textarea>
+
+        <button type="submit">Enviar por WhatsApp</button>
+        <button type="button" id="limpiar">Borrar caché</button>
+
+    </form>
+</section>
+
+<!-- SCRIPT DE ENVÍO A WHATSAPP + NOTIFICACIÓN -->
+<script>
+    // Número destino (CÁMBIALO)
+    const numeroDestino = "7571255822";
+
+    // Registrar Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service_worker.js')
+            .then(() => console.log('✔ Service worker registrado'))
+            .catch(err => console.error('❌ Error al registrar SW', err));
+    }
+
+    // Evento del formulario
+    document.getElementById("pedidoForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        // Capturar datos
+        const nombre = document.getElementById("nombre").value;
+        const telefono = document.getElementById("telefono").value;
+        const producto = document.getElementById("producto").value;
+        const cantidad = document.getElementById("cantidad").value;
+        const comentarios = document.getElementById("comentarios").value;
+
+        // Crear mensaje
+        const mensaje = `Nuevo pedido:%0A
+👤 Nombre: ${nombre}%0A
+📞 Teléfono: ${telefono}%0A
+🥩 Producto: ${producto}%0A
+⚖ Cantidad: ${cantidad} kg%0A
+📝 Comentarios: ${comentarios}`;
+
+        // Enviar por WhatsApp
+        const url = `https://wa.me/${numeroDestino}?text=${mensaje}`;
+        window.open(url, "_blank");
+
+        // Solicitar permiso para notificación
+        const permiso = await Notification.requestPermission();
+        if (permiso === 'granted') {
+            const reg = await navigator.serviceWorker.getRegistration();
+
+            reg.showNotification("Nuevo pedido recibido", {
+                body: `📩 Pedido de ${nombre}: ${producto} (${cantidad}kg)`,
+                icon: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
+                badge: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
+                vibrate: [200, 100, 200],
+                actions: [
+                    { action: 'ver', title: 'Ver pedido' }
+                ],
+                tag: "pedido-nuevo",
+                renotify: true
+            });
+        }
+    });
+
+    // Botón limpiar
+    document.getElementById("limpiar").addEventListener("click", () => {
+        document.getElementById("pedidoForm").reset();
+    });
+</script>
+
+</body>
+</html>

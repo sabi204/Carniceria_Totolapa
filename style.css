@@ -1,0 +1,315 @@
+
+/* Estilos generales */
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#fafafa;
+    color:#333;
+}
+
+.container{
+    width: 80%;
+    margin: 0 auto;
+}
+
+#main-header{
+    background:#900;
+    color:#fff;
+    padding:20px;
+    overflow:hidden;
+}
+
+#logo{
+    width:60px;
+    height:60px;
+    background:url("img/logo.png") no-repeat center/cover;
+    float:left;
+    margin-right:15px;
+}
+
+.nombre{
+    font-size:22px;
+    font-weight:bold;
+    float:left;
+    line-height:60px;
+}
+
+#menu{
+    float:right;
+}
+
+#menu ul{
+    list-style:none;
+}
+
+#menu ul li{
+    display:inline-block;
+    margin-left:20px;
+}
+
+#menu ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+#slider{
+    background:url("img/slider.png") no-repeat center/cover;
+    height:250px;
+    text-align:center;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#slider h2{
+    font-size:36px;
+    text-shadow:2px 2px 5px #000;
+}
+
+.subheader{
+    text-align:center;
+    margin:40px 0 20px 0;
+    font-size:28px;
+    color:#900;
+}
+
+.servicio{
+    width:30%;
+    float:left;
+    margin:1.5%;
+    text-align:center;
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.servicio img{
+    width:100%;
+    border-radius:10px;
+}
+
+.video{
+    width:45%;
+    float:left;
+    margin:2.5%;
+    text-align:center;
+}
+
+.video iframe{
+    width:100%;
+    height:250px;
+    border-radius:10px;
+}
+
+#footer{
+    background:#222;
+    color:white;
+    padding:20px 0;
+    text-align:center;
+    margin-top:40px;
+}
+
+#footer #redes{
+    list-style:none;
+    padding:0;
+}
+
+#footer #redes li{
+    display:inline-block;
+    margin:0 10px;
+}
+
+#footer #redes img{
+    width:40px;
+    height:40px;
+}
+
+
+
+/* ---------------- */
+/* ESTILOS GENERALES */
+/* ---------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fafafa;
+    color:#333;
+}
+
+.container{
+    width:80%;
+    margin:0 auto;
+}
+
+/* HEADER */
+#main-header{
+    background:#900;
+    color:#fff;
+    padding:20px;
+    position:relative;
+}
+
+#logo{
+    width:60px;
+    height:60px;
+    background:url("img/logo.png") no-repeat center/cover;
+    float:left;
+    margin-right:15px;
+}
+
+.nombre{
+    font-size:22px;
+    font-weight:bold;
+    float:left;
+    line-height:60px;
+}
+
+#menu{
+    float:right;
+}
+
+#menu ul{
+    list-style:none;
+}
+
+#menu ul li{
+    display:inline-block;
+    margin-left:20px;
+}
+
+#menu ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* BOTÓN MENÚ */
+#btn-menu{
+    display:none;
+    font-size:30px;
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+/* SLIDER */
+#slider{
+    background:url("img/slider.png") no-repeat center/cover;
+    height:250px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+#slider h2{
+    font-size:36px;
+    color:white;
+    text-shadow:2px 2px 5px #000;
+}
+
+/* SECCIONES */
+.subheader{
+    text-align:center;
+    margin:40px 0 20px;
+    font-size:28px;
+    color:#900;
+}
+
+.servicio{
+    width:30%;
+    float:left;
+    margin:1.5%;
+    text-align:center;
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+.servicio img{
+    width:100%;
+    border-radius:10px;
+}
+
+.video{
+    width:45%;
+    float:left;
+    margin:2.5%;
+}
+
+.video iframe{
+    width:100%;
+    height:250px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+#footer{
+    background:#222;
+    color:white;
+    padding:20px 0;
+    text-align:center;
+    margin-top:40px;
+}
+
+/* ---------------- */
+/* RESPONSIVE MÓVIL */
+/* ---------------- */
+@media (max-width:800px){
+
+    #logo, .nombre{
+        float:none;
+        text-align:center;
+    }
+
+    #btn-menu{
+        display:block;
+        margin:10px auto;
+    }
+
+    #menu{
+        display:none;
+        float:none;
+        width:100%;
+        text-align:center;
+    }
+
+    #menu.activo{
+        display:block;
+    }
+
+    #menu ul li{
+        display:block;
+        margin:10px 0;
+    }
+
+    .servicio,
+    .video{
+        width:80%;
+        float:none;
+        margin:20px auto;
+    }
+
+    #slider{
+        height:150px;
+    }
+
+    #slider h2{
+        font-size:26px;
+    }
+}
